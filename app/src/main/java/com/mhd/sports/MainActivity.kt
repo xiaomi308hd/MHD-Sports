@@ -280,7 +280,7 @@ class MainActivity : AppCompatActivity() {
             box.addView(t, LinearLayout.LayoutParams(MATCH, WRAP).also { it.bottomMargin = dp(8) })
             return t
         }
-        row("Nguồn phát: ${currentSource().name}") { dialog.dismiss(); askSource() }
+        if (Config.DATA_SOURCES.size > 1) row("Nguồn phát: ${currentSource().name}") { dialog.dismiss(); askSource() }
         fun filterText() = if (prefs.getBoolean("filter", true)) "Lọc theo giờ: Bật" else "Lọc theo giờ: Tắt"
         row(filterText(), accent = prefs.getBoolean("filter", true)) { t ->
             val on = !prefs.getBoolean("filter", true)
@@ -304,7 +304,7 @@ class MainActivity : AppCompatActivity() {
         d.window?.setBackgroundDrawable(Glass.glass(this@MainActivity, 24f, tint = 0xF2101012.toInt()))
     }
 
-    // ---------- nguồn phát (MiHD Sports 1 / 2) ----------
+    // ---------- nguồn phát ----------
     private var sourceGen = 0
     private fun sourceIndex() = prefs.getInt("source_idx", 0).coerceIn(0, Config.DATA_SOURCES.lastIndex)
     private fun currentSource() = Config.DATA_SOURCES[sourceIndex()]
