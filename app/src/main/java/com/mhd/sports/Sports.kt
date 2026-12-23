@@ -2,14 +2,11 @@ package com.mhd.sports
 
 import java.text.Normalizer
 
-enum class Sport(val label: String) {
-    FOOTBALL("Bóng đá"),
-    BASKETBALL("Bóng rổ"),
-    VOLLEYBALL("Bóng chuyền"),
-    TENNIS("Tennis"),
-    BADMINTON("Cầu lông"),
-    BILLIARDS("Billiards"),
-    ESPORTS("E-Sports")
+enum class Sport(val label: String, val symbol: String) {
+    FOOTBALL("Bóng đá", "⚽"),
+    BASKETBALL("Bóng rổ", "🏀"),
+    VOLLEYBALL("Bóng chuyền", "🏐"),
+    BILLIARDS("Billiards", "🎱")
 }
 
 /** Đoán bộ môn từ tên giải/trận/kênh (bỏ dấu, không phân biệt hoa thường). */
@@ -37,10 +34,7 @@ object SportDetector {
         // Các môn khác bóng đá được kiểm tra trước để "Volleyball Nations League" không bị tính là bóng đá
         Sport.BASKETBALL to BASKETBALL_RE,
         Sport.VOLLEYBALL to Regex("""\b(volleyball|volley|bong chuyen|vnl|fivb)\b"""),
-        Sport.TENNIS to Regex("""\b(tennis|atp|wta|wimbledon|roland garros|davis cup|billie jean king|grand slam|us open|australian open|itf)\b"""),
-        Sport.BADMINTON to Regex("""\b(badminton|cau long|bwf|all england|thomas cup|uber cup|sudirman)\b"""),
         Sport.BILLIARDS to Regex("""\b(billiards?|bida|bi[ -]a|snooker|carom|three cushion|3 cushion|nine ball|eight ball|ten ball|[89] ?-?ball|10 ?-?ball|pool billiards?|wpa|uk pool)\b"""),
-        Sport.ESPORTS to Regex("""\b(esports?|e ?-?sports?|league of legends|lol|lck|lec|lcs|vcs|msi|dota ?2?|cs ?go|cs ?2|counter ?-?strike|valorant|vct|pubg|pmgc|mobile legends|mlbb|lien quan|aov|arena of valor|honor of kings|free fire|fortnite|overwatch|rainbow six|apex legends|starcraft|rocket league|tft|pgl|esl|iem|fifa online|ea fc online|fc online)\b"""),
         Sport.FOOTBALL to Regex("""\b(football|soccer|bong da|premier league|epl|la ?liga|serie a|bundesliga|ligue 1|champions league|europa league|conference league|uefa|fifa|world cup|v ?league|afc|copa|mls|j ?league|k ?league|fa cup|carabao|efl|nations league|ngoai hang|giao huu|friendly|cup of nations|afcon|wk ?league|w ?league|futsal|fc|u ?\d{2})\b""")
     )
 
@@ -49,7 +43,7 @@ object SportDetector {
             .replace('đ', 'd').replace('Đ', 'D').lowercase()
 
     // Môn không có trong bộ lọc của app (cricket, bóng bầu dục, đua xe...): không đoán bừa là bóng đá.
-    private val OTHER_RE = Regex("""\b(cricket|ipl|t20|odi|bbl|psl|rugby|baseball|mlb|nfl|nhl|hockey|mma|ufc|boxing|golf|nascar|f1|formula 1|motogp|handball|table tennis|bong ban|darts|cycling|swimming)\b""")
+    private val OTHER_RE = Regex("""\b(tennis|atp|wta|wimbledon|roland garros|davis cup|billie jean king|grand slam|us open|australian open|itf|badminton|cau long|bwf|all england|thomas cup|uber cup|sudirman|esports?|e ?-?sports?|league of legends|lol|lck|lec|lcs|vcs|msi|dota ?2?|cs ?go|cs ?2|counter ?-?strike|valorant|vct|pubg|pmgc|mobile legends|mlbb|lien quan|aov|arena of valor|honor of kings|free fire|fortnite|overwatch|rainbow six|apex legends|starcraft|rocket league|tft|pgl|esl|iem|fifa online|ea fc online|fc online|cricket|ipl|t20|odi|bbl|psl|rugby|baseball|mlb|nfl|nhl|hockey|mma|ufc|boxing|golf|nascar|f1|formula 1|motogp|handball|table tennis|bong ban|darts|cycling|swimming)\b""")
 
     fun detect(vararg texts: String?): Sport? {
         val joined = fold(texts.filterNotNull().joinToString(" | "))

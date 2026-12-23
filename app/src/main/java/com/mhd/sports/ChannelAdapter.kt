@@ -23,6 +23,7 @@ import java.util.Locale
 /** Match card: two team crests, VS, team names, league and kickoff. */
 class ChannelAdapter(
     private val items: List<Pair<Channel, State>>,
+    private val gridMode: Boolean = false,
     private val onClick: (Channel) -> Unit
 ) : RecyclerView.Adapter<ChannelAdapter.VH>() {
 
@@ -56,21 +57,32 @@ class ChannelAdapter(
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             isFocusable = true
+            isFocusableInTouchMode = false
             isClickable = true
+            // Focus phải nằm trên toàn bộ thẻ, không rơi vào các thành phần con.
+            descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
             setPadding(dp(8), dp(8), dp(8), dp(8))
-            layoutParams = RecyclerView.LayoutParams(dp(244), dp(174)).also { it.rightMargin = dp(10) }
-            // Android TV: làm nổi bật rõ thẻ đang được remote chọn.
-            // Trước đây thẻ chỉ có nền/viền cố định nên trạng thái focus khó nhận biết.
+            layoutParams = RecyclerView.LayoutParams(if (gridMode) ViewGroup.LayoutParams.MATCH_PARENT else dp(244), dp(if (gridMode) 166 else 174)).also { if (!gridMode) it.rightMargin = dp(10) }
             fun cardShape(fill: Int, stroke: Int, strokeWidth: Int) = GradientDrawable().apply {
                 cornerRadius = dp(15).toFloat()
                 setColor(fill)
                 setStroke(dp(strokeWidth), stroke)
             }
-            background = StateListDrawable().apply {
-                val focused = cardShape(0xFF25496D.toInt(), 0xFFFFB347.toInt(), 4)
-                addState(intArrayOf(android.R.attr.state_focused), focused)
-                addState(intArrayOf(android.R.attr.state_pressed), focused)
-                addState(intArrayOf(), cardShape(0xE9081B3A.toInt(), 0xFF16A9FF.toInt(), 1))
+            val normal = cardShape(0xE9081B3A.toInt(), 0xFF16A9FF.toInt(), 1)
+            val focused = cardShape(0xFF25496D.toInt(), 0xFFFFB347.toInt(), 4)
+            background = normal
+            // Không phụ thuộc riêng vào StateListDrawable: một số Android TV
+            // không cập nhật drawable state ổn định trong RecyclerView lồng ScrollView.
+            setOnFocusChangeListener { view, hasFocus ->
+                view.background = if (hasFocus) focused.mutate() else normal.mutate()
+                view.animate().cancel()
+                view.animate()
+                    .scaleX(if (hasFocus) 1.035f else 1f)
+                    .scaleY(if (hasFocus) 1.035f else 1f)
+                    .translationZ(if (hasFocus) dp(8).toFloat() else 0f)
+                    .setDuration(120L)
+                    .start()
+                view.isSelected = hasFocus
             }
         }
 

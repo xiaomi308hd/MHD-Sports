@@ -415,7 +415,7 @@ object SourceLoader {
             val sportField = match.any("sport", "sportType", "sport_type", "sportName", "sport_name", "category", "categoryName")
                 ?.let { if (it is JSONObject) it.str("name", "title", "label") else it.toString() }
             // API trận đấu không ghi môn thì mặc định là bóng đá
-            val sport = SportDetector.detect(sportField, leagueName, matchName) ?: Sport.FOOTBALL
+            val sport = SportDetector.detectOrFootball(sportField, leagueName, matchName)
 
             out += Channel(
                 name = cleanName(matchName),
