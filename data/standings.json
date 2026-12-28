@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27 02:17 UTC",
+  "updatedAt": "2026-12-28 02:41 UTC",
   "competitions": [
     {
       "code": "PL",
@@ -10,14 +10,14 @@
           "position": 1,
           "team": "Arsenal",
           "crest": "https://crests.football-data.org/57.png",
-          "playedGames": 16,
+          "playedGames": 17,
           "won": 11,
-          "draw": 4,
+          "draw": 5,
           "lost": 1,
-          "goalsFor": 28,
-          "goalsAgainst": 14,
+          "goalsFor": 29,
+          "goalsAgainst": 15,
           "goalDifference": 14,
-          "points": 37
+          "points": 38
         },
         {
           "position": 2,
@@ -99,6 +99,19 @@
         },
         {
           "position": 8,
+          "team": "Chelsea",
+          "crest": "https://crests.football-data.org/61.png",
+          "playedGames": 17,
+          "won": 8,
+          "draw": 2,
+          "lost": 7,
+          "goalsFor": 33,
+          "goalsAgainst": 30,
+          "goalDifference": 3,
+          "points": 26
+        },
+        {
+          "position": 9,
           "team": "Hull City",
           "crest": "https://crests.football-data.org/322.png",
           "playedGames": 17,
@@ -111,7 +124,7 @@
           "points": 25
         },
         {
-          "position": 9,
+          "position": 10,
           "team": "Newcastle",
           "crest": "https://crests.football-data.org/67.png",
           "playedGames": 17,
@@ -122,19 +135,6 @@
           "goalsAgainst": 23,
           "goalDifference": 3,
           "points": 25
-        },
-        {
-          "position": 10,
-          "team": "Chelsea",
-          "crest": "https://crests.football-data.org/61.png",
-          "playedGames": 16,
-          "won": 7,
-          "draw": 2,
-          "lost": 7,
-          "goalsFor": 30,
-          "goalsAgainst": 29,
-          "goalDifference": 1,
-          "points": 23
         },
         {
           "position": 11,
@@ -166,13 +166,13 @@
           "position": 13,
           "team": "Nottingham",
           "crest": "https://crests.football-data.org/351.png",
-          "playedGames": 16,
+          "playedGames": 17,
           "won": 4,
           "draw": 6,
-          "lost": 6,
+          "lost": 7,
           "goalsFor": 17,
-          "goalsAgainst": 21,
-          "goalDifference": -4,
+          "goalsAgainst": 23,
+          "goalDifference": -6,
           "points": 18
         },
         {
@@ -205,17 +205,30 @@
           "position": 16,
           "team": "Coventry City",
           "crest": "https://crests.football-data.org/1076.png",
-          "playedGames": 16,
+          "playedGames": 17,
           "won": 5,
           "draw": 1,
-          "lost": 10,
-          "goalsFor": 17,
-          "goalsAgainst": 34,
-          "goalDifference": -17,
+          "lost": 11,
+          "goalsFor": 18,
+          "goalsAgainst": 37,
+          "goalDifference": -19,
           "points": 16
         },
         {
           "position": 17,
+          "team": "Man United",
+          "crest": "https://crests.football-data.org/66.png",
+          "playedGames": 17,
+          "won": 3,
+          "draw": 5,
+          "lost": 9,
+          "goalsFor": 23,
+          "goalsAgainst": 35,
+          "goalDifference": -12,
+          "points": 14
+        },
+        {
+          "position": 18,
           "team": "Fulham",
           "crest": "https://crests.football-data.org/63.png",
           "playedGames": 17,
@@ -228,7 +241,20 @@
           "points": 13
         },
         {
-          "position": 18,
+          "position": 19,
+          "team": "Crystal Palace",
+          "crest": "https://crests.football-data.org/354.png",
+          "playedGames": 17,
+          "won": 3,
+          "draw": 4,
+          "lost": 10,
+          "goalsFor": 23,
+          "goalsAgainst": 39,
+          "goalDifference": -16,
+          "points": 13
+        },
+        {
+          "position": 20,
           "team": "Ipswich Town",
           "crest": "https://crests.football-data.org/349.png",
           "playedGames": 17,
@@ -239,32 +265,6 @@
           "goalsAgainst": 35,
           "goalDifference": -17,
           "points": 13
-        },
-        {
-          "position": 19,
-          "team": "Crystal Palace",
-          "crest": "https://crests.football-data.org/354.png",
-          "playedGames": 16,
-          "won": 3,
-          "draw": 3,
-          "lost": 10,
-          "goalsFor": 22,
-          "goalsAgainst": 38,
-          "goalDifference": -16,
-          "points": 12
-        },
-        {
-          "position": 20,
-          "team": "Man United",
-          "crest": "https://crests.football-data.org/66.png",
-          "playedGames": 16,
-          "won": 2,
-          "draw": 5,
-          "lost": 9,
-          "goalsFor": 21,
-          "goalsAgainst": 35,
-          "goalDifference": -14,
-          "points": 11
         }
       ]
     },
