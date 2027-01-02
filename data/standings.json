@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 03:32 UTC",
+  "updatedAt": "2027-01-02 03:06 UTC",
   "competitions": [
     {
       "code": "PL",
@@ -47,6 +47,19 @@
         },
         {
           "position": 4,
+          "team": "Leeds United",
+          "crest": "https://crests.football-data.org/341.png",
+          "playedGames": 19,
+          "won": 9,
+          "draw": 6,
+          "lost": 4,
+          "goalsFor": 30,
+          "goalsAgainst": 15,
+          "goalDifference": 15,
+          "points": 33
+        },
+        {
+          "position": 5,
           "team": "Liverpool",
           "crest": "https://crests.football-data.org/64.png",
           "playedGames": 18,
@@ -57,19 +70,6 @@
           "goalsAgainst": 19,
           "goalDifference": 10,
           "points": 33
-        },
-        {
-          "position": 5,
-          "team": "Leeds United",
-          "crest": "https://crests.football-data.org/341.png",
-          "playedGames": 18,
-          "won": 8,
-          "draw": 6,
-          "lost": 4,
-          "goalsFor": 27,
-          "goalsAgainst": 14,
-          "goalDifference": 13,
-          "points": 30
         },
         {
           "position": 6,
@@ -179,13 +179,13 @@
           "position": 14,
           "team": "Everton",
           "crest": "https://crests.football-data.org/62.png",
-          "playedGames": 18,
+          "playedGames": 19,
           "won": 4,
           "draw": 7,
-          "lost": 7,
-          "goalsFor": 18,
-          "goalsAgainst": 25,
-          "goalDifference": -7,
+          "lost": 8,
+          "goalsFor": 19,
+          "goalsAgainst": 28,
+          "goalDifference": -9,
           "points": 19
         },
         {
